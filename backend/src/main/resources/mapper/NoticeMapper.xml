@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yx.mapper.NoticeMapper">
+
+    <select id="queryAll" resultType="com.yx.domain.Notice">
+        select id, topic, content, author, createDate
+        from notice
+        <where>
+            <if test="topic != null and topic != ''">
+                and topic like concat('%', #{topic}, '%')
+            </if>
+        </where>
+        order by createDate desc, id desc
+    </select>
+
+    <select id="findById" resultType="com.yx.domain.Notice">
+        select id, topic, content, author, createDate
+        from notice
+        where id = #{id}
+    </select>
+
+    <insert id="insert" parameterType="com.yx.domain.Notice" useGeneratedKeys="true" keyProperty="id">
+        insert into notice (topic, content, author, createDate)
+        values (#{topic}, #{content}, #{author}, #{createDate})
+    </insert>
+
+    <delete id="deleteByIds">
+        delete from notice where id in
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>
+

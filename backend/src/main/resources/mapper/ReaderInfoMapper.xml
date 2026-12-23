@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yx.mapper.ReaderInfoMapper">
+
+    <select id="queryAll" resultType="com.yx.domain.ReaderInfo">
+        select id,
+               username,
+               password,
+               realName,
+               sex,
+               birthday,
+               address,
+               tel,
+               email,
+               registerDate,
+               readerNumber
+        from reader_info
+        <where>
+            <if test="readerNumber != null and readerNumber != ''">
+                and readerNumber like concat('%', #{readerNumber}, '%')
+            </if>
+            <if test="username != null and username != ''">
+                and username like concat('%', #{username}, '%')
+            </if>
+            <if test="tel != null and tel != ''">
+                and tel like concat('%', #{tel}, '%')
+            </if>
+        </where>
+        order by id desc
+    </select>
+
+    <select id="findByUsername" resultType="com.yx.domain.ReaderInfo">
+        select id, username, password, realName, sex, birthday, address, tel, email, registerDate, readerNumber
+        from reader_info
+        where username = #{username}
+        limit 1
+    </select>
+
+    <select id="findByReaderNumber" resultType="com.yx.domain.ReaderInfo">
+        select id, username, password, realName, sex, birthday, address, tel, email, registerDate, readerNumber
+        from reader_info
+        where readerNumber = #{readerNumber}
+        limit 1
+    </select>
+
+    <insert id="insert" parameterType="com.yx.domain.ReaderInfo" useGeneratedKeys="true" keyProperty="id">
+        insert into reader_info (username, password, realName, sex, birthday, address, tel, email, registerDate, readerNumber)
+        values (#{username}, #{password}, #{realName}, #{sex}, #{birthday}, #{address}, #{tel}, #{email}, #{registerDate},
+                #{readerNumber})
+    </insert>
+
+    <update id="update" parameterType="com.yx.domain.ReaderInfo">
+        update reader_info
+        set username      = #{username},
+            realName      = #{realName},
+            sex           = #{sex},
+            birthday      = #{birthday},
+            address       = #{address},
+            tel           = #{tel},
+            email         = #{email},
+            registerDate  = #{registerDate},
+            readerNumber  = #{readerNumber}
+        where id = #{id}
+    </update>
+
+    <update id="updatePassword">
+        update reader_info set password = #{password} where id = #{id}
+    </update>
+
+    <delete id="deleteByIds">
+        delete from reader_info where id in
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>
+

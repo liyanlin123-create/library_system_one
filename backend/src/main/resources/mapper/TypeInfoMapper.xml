@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yx.mapper.TypeInfoMapper">
+
+    <select id="queryAll" resultType="com.yx.domain.TypeInfo">
+        select id, name, remarks
+        from type_info
+        <where>
+            <if test="name != null and name != ''">
+                and name like concat('%', #{name}, '%')
+            </if>
+        </where>
+        order by id desc
+    </select>
+
+    <select id="findAll" resultType="com.yx.domain.TypeInfo">
+        select id, name, remarks
+        from type_info
+        order by id asc
+    </select>
+
+    <insert id="insert" parameterType="com.yx.domain.TypeInfo" useGeneratedKeys="true" keyProperty="id">
+        insert into type_info (name, remarks)
+        values (#{name}, #{remarks})
+    </insert>
+
+    <update id="update" parameterType="com.yx.domain.TypeInfo">
+        update type_info
+        set name = #{name},
+            remarks = #{remarks}
+        where id = #{id}
+    </update>
+
+    <delete id="deleteByIds">
+        delete from type_info where id in
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+</mapper>
+
