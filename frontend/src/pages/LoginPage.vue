@@ -76,7 +76,7 @@ async function onSubmit() {
   border-radius: 50%;
   background: #3a3f47;
   filter: blur(120px);
-  opacity: 0.55;
+  opacity: 0.5;
   pointer-events: none;
 }
 
@@ -85,10 +85,9 @@ async function onSubmit() {
   position: relative;
   z-index: 1;
   border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background-color: rgba(24, 26, 30, 0.92) !important;
-  backdrop-filter: blur(12px);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+  background-color: #ffffff !important;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
   overflow: hidden;
 }
 
@@ -96,16 +95,17 @@ async function onSubmit() {
   padding: 18px 20px;
   font-size: 18px;
   font-weight: 700;
-  color: #f2f3f5;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: #1f2328;
+  background: #ffffff;
+  border-bottom: 1px solid #ebeef5;
 }
 
 .login-card__body {
   padding: 20px;
-  background: transparent;
+  background: #ffffff;
 }
 
 .login-card :deep(.el-form-item__label) {
-  color: #b9bec7;
+  color: #4b5563;
 }
 </style>
