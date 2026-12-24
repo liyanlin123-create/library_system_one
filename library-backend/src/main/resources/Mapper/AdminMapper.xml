@@ -27,4 +27,16 @@
         </foreach>
     </delete>
 
+
+    <select id="findByUsername"
+            resultType="com.yx.domain.Admin">
+        select id, username, password,
+               adminType
+        from admin
+        where username = #{username}
+        limit 1
+    </select>
+
+
+
 </mapper>
