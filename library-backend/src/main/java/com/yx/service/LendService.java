@@ -10,9 +10,6 @@ import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDateTime;
 import java.util.List;
 
-/**
- * @Description: 借阅Service
- */
 @Service
 public class LendService {
 
@@ -28,12 +25,6 @@ public class LendService {
         this.bookInfoMapper = bookInfoMapper;
     }
 
-    /**
-     * 借书：为读者登记借阅记录，并把对应图书状态置为「已借出」。
-     *
-     * @param readerNumber 读者卡号
-     * @param bookIds      要借的图书 ID 列表
-     */
     @Transactional(rollbackFor = Exception.class)
     public void lendBooks(String readerNumber, List<Integer> bookIds) {
         ReaderInfo reader = readerInfoMapper.findByReaderNumber(readerNumber);
