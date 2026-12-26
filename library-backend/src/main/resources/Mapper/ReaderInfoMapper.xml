@@ -12,4 +12,15 @@
         limit 1
     </select>
 
+    <select id="findByReaderNumber"
+            resultType="com.yx.domain.ReaderInfo">
+        select id, username, password, realName,
+               sex, birthday, address, tel, email,
+               registerDate, readerNumber
+        from reader_info
+        where readerNumber = #{readerNumber}
+        limit 1
+    </select>
+
+
 </mapper>
