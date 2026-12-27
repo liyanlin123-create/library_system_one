@@ -7,5 +7,16 @@
         insert into lend_list (bookId, readerId,lendDate)
         values (#{bookId}, #{readerId}, #{lendDate})
     </insert>
+
+    <update id="returnByIds">
+        update lend_list
+        set backDate = #{backDate},
+            backType = #{backType}
+        where id in
+        <foreach collection="lendIds" item="id" open="(" separator="," close=")">#{id} </foreach>
+    </update>
+
+
+
 </mapper>
 

@@ -38,4 +38,21 @@ public class LendService {
             bookInfoMapper.updateStatus(bookId, 1);
         }
     }
+
+    @Transactional
+    public void returnBooks(List<Integer> lendIds, List<Integer> bookIds, Integer backType) {
+        LocalDateTime now = LocalDateTime.now();
+        lendListMapper.returnByIds(lendIds, now, backType);
+
+        for (Integer bookId : bookIds) {
+            bookInfoMapper.updateStatus(bookId, 0);
+        }
+    }
+
+    }
+
+
+
+
+
 }
