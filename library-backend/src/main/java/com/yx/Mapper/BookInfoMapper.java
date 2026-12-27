@@ -16,4 +16,6 @@ public interface BookInfoMapper {
     int update(BookInfo bookInfo);
     int deleteByIds(@Param("ids") List<Integer> ids);
     int updateStatus(@Param("id") Integer id, @Param("status") Integer status);
+
+    Object getBookCountByType();
 }

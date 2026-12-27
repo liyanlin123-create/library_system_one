@@ -1,4 +1,5 @@
 package com.yx.mapper;
+import com.yx.domain.BookTypeCountRow;
 import com.yx.domain.ReaderInfo;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
@@ -24,4 +25,8 @@ public interface ReaderInfoMapper {
                                id, @Param("password") String password);
     int deleteByIds(@Param("ids")
                     List<Integer> ids);
+
+    List<BookTypeCountRow> getBookCountByType();
+
+
 }

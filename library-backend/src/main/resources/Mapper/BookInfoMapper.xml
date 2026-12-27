@@ -75,4 +75,10 @@
         update book_info set status = #{status} where id = #{id}
     </update>
 
+
+
+
+
+
+
 </mapper>

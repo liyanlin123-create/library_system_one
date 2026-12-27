@@ -23,4 +23,13 @@
     </select>
 
 
+    <select id="getBookCountByType" resultType="com.yx.domain.BookTypeCountRow">
+        select t.name as name, count(*) as counts
+        from book_info b
+                 join type_info t on b.type_id = t.id
+        group by b.type_id, t.name
+        order by counts desc
+    </select>
+
+
 </mapper>

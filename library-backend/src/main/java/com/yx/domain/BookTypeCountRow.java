@@ -6,4 +6,8 @@ import lombok.Data;
 public class BookTypeCountRow {
     private String name;
     private Long counts;
+
+
+
+
 }
