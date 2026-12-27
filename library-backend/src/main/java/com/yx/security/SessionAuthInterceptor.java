@@ -14,7 +14,6 @@ import java.nio.charset.StandardCharsets;
 
 @Component
 public class SessionAuthInterceptor implements HandlerInterceptor {
-
     private final ObjectMapper objectMapper;
 
     public SessionAuthInterceptor(ObjectMapper objectMapper) {
